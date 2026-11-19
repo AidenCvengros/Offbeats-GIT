@@ -185,7 +185,8 @@ glm::mat4x4 GameObject::GetTranformationMatrix()
 	// If the object is tracking the camera, adjusts position accordingly
 	if (followingCamera)
 	{
-		tempPosition += _Window->GetCamera()->GetCameraBoxPosition();
+		//tempPosition += _Window->GetCamera()->GetCameraBoxPosition();
+		tempPosition += _Window->GetCamera()->GetLookAtPosition();
 	}
 
 	// Calculates and returns the transformation matrix

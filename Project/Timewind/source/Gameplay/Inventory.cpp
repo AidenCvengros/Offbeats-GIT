@@ -71,13 +71,13 @@ Copyright (c) 2025 Aiden Cvengros
 Inventory::Inventory() : keyList(), keyCount(0), coinCount(0), bigCoinCount(0), stickerList(), inventoryObjects(), activeTeleporter(NULL)
 {
 	// Creates the text object
-	coinText = new Text("x00", _TextureManager->GetDefaultFont(), 12, { 12.0f, 10.0f }, 0.0f, { 0.1f, 0.1f }, 90, { 1.0f, 1.0f, 1.0f, 1.0f });
+	coinText = new Text("x00", _TextureManager->GetDefaultFont(), 12, { -13.5f, 10.0f }, 0.0f, { 0.1f, 0.1f }, 90, { 1.0f, 1.0f, 1.0f, 1.0f });
 	_GameObjectManager->AddGameObject(coinText);
 	coinText->SetFollowingCamera(true);
 
 	// Creates the coin icon
 	Texture* coinTexture = _TextureManager->AddTexture("Assets/Sprites/Coin.png");
-	GameObject* coinIcon = new GameObject({ 11.5f, 10.4f }, 0.0f, { 1.0f, 1.0f }, 90, true, coinTexture, { 1.0f, 1.0f, 1.0f, 1.0f });
+	GameObject* coinIcon = new GameObject({ -14.0f, 10.4f }, 0.0f, { 1.0f, 1.0f }, 90, true, coinTexture, { 1.0f, 1.0f, 1.0f, 1.0f });
 	_GameObjectManager->AddGameObject(coinIcon);
 	coinIcon->SetFollowingCamera(true);
 
@@ -157,7 +157,7 @@ bool Inventory::AddKey(Key* newKey)
 
 		// Creates the key icon
 		Texture* keyTexture = _TextureManager->AddTexture("Assets/Sprites/Key.png");
-		GameObject* keyIcon = new GameObject({ 10.0f - (1.5f * keyCount), 10.4f}, 0.0f, {2.0f, 2.0f}, 90, true, keyTexture, newKey->GetColor());
+		GameObject* keyIcon = new GameObject({ -10.0f + (1.5f * keyCount), 10.4f}, 0.0f, {2.0f, 2.0f}, 90, true, keyTexture, newKey->GetColor());
 		_GameObjectManager->AddGameObject(keyIcon);
 		keyIcon->SetFollowingCamera(true);
 		
@@ -236,7 +236,7 @@ void Inventory::AddBigCoin()
 
 	// Creates the coin icon
 	Texture* coinTexture = _TextureManager->AddTexture("Assets/Sprites/Coin.png");
-	GameObject* coinIcon = new GameObject({ 10.0f, 10.4f }, 0.0f, { 2.0f, 2.0f }, 90, true, coinTexture, { 1.0f, 1.0f, 1.0f, 1.0f });
+	GameObject* coinIcon = new GameObject({ -10.0f, 10.4f }, 0.0f, { 2.0f, 2.0f }, 90, true, coinTexture, { 1.0f, 1.0f, 1.0f, 1.0f });
 	_GameObjectManager->AddGameObject(coinIcon);
 	coinIcon->SetFollowingCamera(true);
 }
