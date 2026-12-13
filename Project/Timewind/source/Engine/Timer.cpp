@@ -133,11 +133,11 @@ double Timer::GetTimeRemaining()
 		// Checks whether we are checking against paused or unpaused time
 		if (canBePaused)
 		{
-			return std::max(0.0, length - (Engine::createEngine()->GetUnpausedTime() - startingTime));
+			return length - (Engine::createEngine()->GetUnpausedTime() - startingTime);
 		}
 		else
 		{
-			return std::max(0.0, length - (Engine::createEngine()->GetTotalTime() - startingTime));
+			return length - (Engine::createEngine()->GetTotalTime() - startingTime);
 		}
 	}
 

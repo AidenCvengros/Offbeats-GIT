@@ -197,7 +197,7 @@ void Window::Draw()
 	vkResetFences(logicalDevice, 1, &inFlightFence[currentFrame]);
 	// Starts the new command buffer (follow here for draw command)
 	vkResetCommandBuffer(commandBuffer[currentFrame], 0);
-	SetupCommandBuffer(commandBuffer[currentFrame], imageIndex);
+	SetupCommandBuffer(commandBuffer[currentFrame]);
 
 	// Sets the info for the render pass
 	VkRenderPassBeginInfo renderPassInfo{};
@@ -1566,12 +1566,9 @@ void Window::CreateCommandPool()
 
 	\param commandBuffer
 		The command buffer to record the command to
-
-	\param imageIndex
-		The frame buffer index to use the command on
 */
 /*********************************************************************************************/
-void Window::SetupCommandBuffer(VkCommandBuffer commandBuffer, uint32_t imageIndex)
+void Window::SetupCommandBuffer(VkCommandBuffer commandBuffer)
 {
 	// Creates the command info
 	VkCommandBufferBeginInfo beginInfo{};

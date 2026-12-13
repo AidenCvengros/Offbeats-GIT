@@ -919,12 +919,9 @@ private:
 
 		\param commandBuffer
 			The command buffer to record the command to
-
-		\param imageIndex
-			The frame buffer index to use the command on
 	*/
 	/*********************************************************************************************/
-	void SetupCommandBuffer(VkCommandBuffer commandBuffer, uint32_t imageIndex);
+	void SetupCommandBuffer(VkCommandBuffer commandBuffer);
 
 	/*********************************************************************************************/
 	/*!

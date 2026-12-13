@@ -244,6 +244,21 @@ void Inventory::AddBigCoin()
 /*************************************************************************************************/
 /*!
 	\brief
+		Adds time to the bonus time
+*/
+/*************************************************************************************************/
+void Inventory::AddTime(double newTime)
+{
+	// Adds in the given time
+	extraTime += newTime;
+
+	// Updates the timer
+
+}
+
+/*************************************************************************************************/
+/*!
+	\brief
 		Returns the sticker at the selected index
 
 	\return

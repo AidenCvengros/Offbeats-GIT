@@ -146,6 +146,14 @@ public:
 	/*************************************************************************************************/
 	/*!
 		\brief
+			Adds time to the bonus time
+	*/
+	/*************************************************************************************************/
+	void AddTime(double newTime);
+
+	/*************************************************************************************************/
+	/*!
+		\brief
 			Checks whether the player has a key of the given index
 
 		\param keyIndex
@@ -225,6 +233,9 @@ private:
 	std::array<Sticker*, 10> stickerList;			// The list of stickers the player has currently
 	std::array<GameObject*, 10> inventoryObjects;	// The list of inventory objects
 	Menu* stickerMenu;								// The visual menu for sticker ui
+
+	double extraTime;								// The total amount of extra time picked up so far
+	double corruption;								// The total amount of corruption accumulated so far
 
 	Teleporter* activeTeleporter;					// The most recently active teleporter to send the player to
 
